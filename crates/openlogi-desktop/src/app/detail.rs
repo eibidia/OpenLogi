@@ -228,7 +228,9 @@ fn detail_navigation(
                         .size_4()
                         .flex_none(),
                 )
-                .child(tab.label())
+                // The rail is fixed-width, so a long translation has to wrap
+                // inside the row instead of running past its edge.
+                .child(div().flex_1().min_w_0().child(tab.label()))
                 .on_click(cx.listener(move |this, _, _, cx| {
                     this.active_tab = tab;
                     cx.notify();
